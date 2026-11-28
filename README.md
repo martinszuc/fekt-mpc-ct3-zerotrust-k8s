@@ -97,7 +97,7 @@ Deletes any existing VMs, rebuilds the cluster, deploys the app and runs the att
 | [`bench/`](bench/) | fortio and iperf3 runners |
 | [`results/`](results/) | `attacks.csv`, packet captures, benchmark data |
 | [`scripts/`](scripts/) | aggregation and plotting |
-| [`docs/`](docs/) | threat model, measurement plan, versions |
+| [`docs/`](docs/) | threat model, versions, tests, other platforms |
 
 ## More
 
