@@ -28,7 +28,7 @@ check api-authenticated "$s0" api-whoami
 check api-read-secrets blocked api-secrets "$NS"
 
 { echo "## RBAC: effective permissions of $SA (admin view)"
-  kubectl auth can-i --list -n "$NS" --as="system:serviceaccount:$NS:$SA" 2>&1 | grep -v '^ *\[/' 
+  kubectl auth can-i --list -n "$NS" --as="system:serviceaccount:$NS:$SA" 2>&1 | grep -v '^ *\[/'
   echo "(non-resource URLs omitted: discovery, /version, health, openid)"
   echo
   echo "## RBAC: bindings that name a $NS ServiceAccount"

@@ -15,10 +15,10 @@ All results come from the macOS setup. Defaults in `infra/config.env` are the Ma
 
 ## Linux and WSL2
 
-- **Tools**: kubectl, helm, cilium-cli, jq, tshark, git, make, python3 (+ `python3-venv`); for kind also Docker and kind. See the `Install tools` step in `.github/workflows/ci.yml`.
-- **kind with 3 nodes**: `sudo sysctl fs.inotify.max_user_instances=512 fs.inotify.max_user_watches=524288`
-- **Node encryption**: needs WireGuard in the host kernel.
-- **WSL2**: clone inside the WSL file system; a Windows checkout breaks line endings.
+- Tools: kubectl, helm, cilium-cli, jq, tshark, git, make, python3 (+ `python3-venv`); for kind also Docker and kind. See the `Install tools` step in `.github/workflows/ci.yml`.
+- kind with 3 nodes: `sudo sysctl fs.inotify.max_user_instances=512 fs.inotify.max_user_watches=524288`
+- Node encryption: needs WireGuard in the host kernel.
+- WSL2: clone inside the WSL file system; a Windows checkout breaks line endings.
 - `make up` and `make vm-prep` are Lima only.
 
 ## Own cluster

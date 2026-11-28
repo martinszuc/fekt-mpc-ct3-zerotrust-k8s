@@ -1,5 +1,5 @@
 # attack tests on kind (no benchmarks: no real node link) and figures from the committed data
-# tool versions as in docs/versions.md
+# tool versions as for the benchmarks in docs/versions.md (the 28.11 local attack rerun used newer patch releases)
 name: ci
 on:
   push:
@@ -29,7 +29,7 @@ jobs:
           curl -fsSL "https://get.helm.sh/helm-$HELM_VERSION-linux-amd64.tar.gz" | tar xz linux-amd64/helm
           curl -fsSL "https://github.com/cilium/cilium-cli/releases/download/$CILIUM_CLI_VERSION/cilium-linux-amd64.tar.gz" | tar xz cilium
           sudo install -m 0755 kubectl kind linux-amd64/helm cilium /usr/local/bin/
-          # tshark from Ubuntu 24.04 (4.2.x, host has 4.6.9); only reads the captures
+          # tshark from Ubuntu 24.04 (4.2.x, host has 4.6.10); only reads the captures
           sudo apt-get update -qq
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq tshark >/dev/null
           # kind with three nodes runs out of inotify instances at the runner default

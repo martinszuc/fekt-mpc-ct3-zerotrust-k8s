@@ -2,7 +2,7 @@
 
 What does each zero-trust layer in Kubernetes protect against, and what does it cost?
 
-A controlled experiment on a 3-node cluster: every configuration adds **exactly one** control, every attack maps to a threat, every result is saved as evidence.
+A controlled experiment on a 3-node cluster. Each configuration adds one control; each attack maps to a threat and its result is saved as evidence.
 
 `Kubernetes (k3s)` · `Cilium` · `WireGuard` · `Istio` · `Bookinfo` · `fortio` · `iperf3`
 
@@ -23,7 +23,7 @@ A controlled experiment on a 3-node cluster: every configuration adds **exactly 
 | Compromised service | 🔴 | 🔴 | 🔴 | 🔴 | 🔴 |
 | Token abuse | 🔴 | 🟢 | 🟢 | 🟢 | 🟢 |
 
-Two rows stay red on purpose: a pod with a valid identity and an allowed path is not something these controls can stop.
+Two rows stay red: a pod with a valid identity and an allowed path cannot be stopped by these controls.
 
 ## Configurations
 
@@ -56,8 +56,8 @@ brew install lima socket_vmnet kubectl helm cilium-cli hubble fortio iperf3 wire
 ```bash
 sudo mkdir -p /opt/socket_vmnet/bin
 sudo install -o root -g wheel -m 0755 "$(brew --prefix)/opt/socket_vmnet/bin/socket_vmnet" /opt/socket_vmnet/bin/socket_vmnet
-limactl sudoers > etc_sudoers.d_lima
-sudo install -o root -g wheel -m 0444 etc_sudoers.d_lima /etc/sudoers.d/lima
+limactl sudoers > /tmp/etc_sudoers.d_lima
+sudo install -o root -g wheel -m 0444 /tmp/etc_sudoers.d_lima /etc/sudoers.d/lima
 ```
 
 **3. Run everything**
@@ -66,7 +66,7 @@ sudo install -o root -g wheel -m 0444 etc_sudoers.d_lima /etc/sudoers.d/lima
 make reproduce
 ```
 
-Creates the cluster, deploys the app and runs the attack tests in every configuration.
+Deletes any existing VMs, rebuilds the cluster, deploys the app and runs the attack tests in every configuration (`KEEP=1` reuses the cluster).
 
 ## Commands
 

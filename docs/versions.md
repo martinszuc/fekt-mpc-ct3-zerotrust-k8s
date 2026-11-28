@@ -1,6 +1,6 @@
 # Pinned versions
 
-Recorded 22.10.2026, host drift and kernels rechecked and aligned 29.10.2026. VMs recreated from scratch 16.11.2026 (`make reproduce`): same kernel, packages from the cloud image (release-20260926), not upgraded; attack checks only, benchmarks are from the 29.10 and 11.11 VMs. Change only between experiment runs, never within one. Each test run records the live state in `results/env-<configuration code>.txt`.
+Recorded 22.10.2026, host drift and kernels rechecked and aligned 29.10.2026. VMs recreated from scratch 16.11.2026 and 28.11.2026 (`make reproduce`): same kernel, packages from the cloud image (release-20260926), not upgraded; attack checks only, benchmarks are from the 29.10 and 11.11 VMs. Change only between experiment runs, never within one. Each test run records the live state in `results/env-<configuration code>.txt`.
 
 ## Host
 

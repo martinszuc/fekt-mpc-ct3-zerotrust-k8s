@@ -219,7 +219,7 @@ suite_qps() {
   done
 }
 
-# path (d): host network node to node, independent of the scenario
+# node to node on the host network, independent of the scenario
 suite_link() {
   local ip r
   infra/apply.sh bench/k8s-link

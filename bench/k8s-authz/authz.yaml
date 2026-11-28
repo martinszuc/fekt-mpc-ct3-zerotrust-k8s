@@ -35,7 +35,7 @@ spec:
         - operation:
             ports: ["5201"]
 ---
-# path (c): the client calls productpage like the public entry point does
+# the client calls productpage like the public entry point does
 apiVersion: security.istio.io/v1
 kind: AuthorizationPolicy
 metadata:

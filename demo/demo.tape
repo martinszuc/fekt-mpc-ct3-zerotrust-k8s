@@ -18,8 +18,7 @@ Show
 Hide
 Type "c 1" Enter
 Show
-Sleep 2s
-Sleep 2s
+Sleep 4s
 
 # baseline
 Hide

@@ -56,7 +56,7 @@ demo:
 bench:
 	bench/run.sh $(SCENARIO)
 
-# path (d) node to node on the host network, once
+# node to node on the host network, once
 bench-link:
 	SUITES=link bench/run.sh
 

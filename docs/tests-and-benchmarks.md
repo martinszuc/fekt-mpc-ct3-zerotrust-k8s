@@ -15,10 +15,10 @@
 
 ### Verdicts
 
-- **Blocked by segmentation**: a timeout counts only if Hubble logged a `Policy denied` drop from the attacking pod to the probed port (`confirm_drop` in `tests/lib.sh`).
-- **Blocked by L7 authorization**: a 403 counts only with the sidecar body `RBAC: access denied`; the unauthorized-operation check also requires `GET` to keep working.
-- **Node encryption**: no frame outside WireGuard may carry a pod address (`POD_CIDR`). Capture runs on the node NIC inside `zt-w1`; the host bridge does not see VM-to-VM frames (`results/T2-S0-host-bridge.txt`).
-- **`error`**: evidence that proves nothing (e.g. a capture without probe traffic) fails the check.
+- Blocked by segmentation: a timeout counts only if Hubble logged a `Policy denied` drop from the attacking pod to the probed port (`confirm_drop` in `tests/lib.sh`).
+- Blocked by L7 authorization: a 403 counts only with the sidecar body `RBAC: access denied`; the unauthorized-operation check also requires `GET` to keep working.
+- Node encryption: no frame outside WireGuard may carry a pod address (`POD_CIDR`). Capture runs on the node NIC inside `zt-w1`; the host bridge does not see VM-to-VM frames (`results/T2-S0-host-bridge.txt`).
+- `error`: evidence that proves nothing (e.g. a capture without probe traffic) fails the check.
 
 ### Output
 
@@ -51,7 +51,7 @@ make plot                                            # BENCH_DIR=results/bench-q
 | `qps` | sweep to saturation |
 
 - **Knobs** (`SUITES`, `REPEATS`, `QPS_ECHO`, `QPS_APP`, ...): env vars, defaults at the top of `bench/run.sh`. Exact commands of the report runs: `results/bench/logs/*.sh`.
-- **Placement**: pods run in `bookinfo` so every control applies; client and same-node servers on `zt-w1`, cross-node servers on `zt-w2`.
-- **CPU**: cgroup `cpu.stat` and `/proc/stat` on each node, read before and after each run (`bench/node-snapshot.sh`).
-- **Run selection**: `make plot` uses the report runs by default. `RUN_ID= DROP=` for the latest run, `RUN_ID=a,b` to combine runs, `DROP=run_id/scenario/suite` to leave out a part that was rerun.
-- **Dry run without a cluster**: `scripts/pipeline-selftest.py && make plot BENCH_DIR=results/bench-fake`
+- Placement: pods run in `bookinfo` so every control applies; client and same-node servers on `zt-w1`, cross-node servers on `zt-w2`.
+- CPU: cgroup `cpu.stat` and `/proc/stat` on each node, read before and after each run (`bench/node-snapshot.sh`).
+- Run selection: `make plot` uses the report runs by default. `RUN_ID= DROP=` for the latest run, `RUN_ID=a,b` to combine runs, `DROP=run_id/scenario/suite` to leave out a part that was rerun.
+- Dry run without a cluster: `scripts/pipeline-selftest.py && make plot BENCH_DIR=results/bench-fake`

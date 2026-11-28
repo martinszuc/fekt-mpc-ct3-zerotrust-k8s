@@ -57,7 +57,7 @@ Outcome: **disturbed, not used in figures.** The host display went on at 21:08 a
 
 Aggregation fix: the idle node CPU baseline was pooled per configuration over all selected runs, so adding this run shifted 29.10 CPU per Gbit/s by up to 1 %. `scripts/aggregate.py` now nets each run against the latest idle run started at or before it; the 29.10 selection reproduces the committed `summary.csv` and `cost.csv` exactly.
 
-To do: full rerun with the host untouched (display off, no use), then `make plot RUN_ID=20261029T031157Z,20261029T073604Z,20261029T073939Z,20261029T104041Z,20261029T105456Z,<new> DROP=<29.10 main>/<each scenario>/latency,20261029T073939Z/S2a/payload` and fill the latency table in `docs/report/text/rezia.tex`.
+Rerun with the host untouched: see the 11.11.2026 latency rerun below.
 
 ## 11.11.2026 latency rerun, host untouched
 
@@ -113,7 +113,7 @@ Changed, **not yet rerun on the VMs; the committed evidence (runs `20261128T0303
 - Logs added with `git add -f`: `latency-20261111.log` (report latency run), `latency-reverse-clean.log` (reverse-order control), `bench-mtu-control/run.log`, `results/logs/rerun-20261128.log` (first 28.11 attack rerun at 4bbe9aa). The final 28.11 run at a196c1a has no console log; its record is `attacks.csv` and the evidence files.
 - Sweep figures draw a min-max band (2 repeats per step) instead of an IQR band.
 
-Expected on rerun: every verdict unchanged. Unverified: whether Hubble reports the API server drop with destination port 6443 (after service translation) or 443; with neither, `api-reachable` becomes `error` and fails, which is the safe direction.
+Expected on rerun: every verdict unchanged. Unverified: whether Hubble reports the API server drop with destination port 6443 (after service translation) or 443; with neither, `api-reachable` becomes `error` and fails, which is the safe direction. (Confirmed 28.11, see below.)
 
 ## 28.11.2026: `make reproduce` with the final tests
 

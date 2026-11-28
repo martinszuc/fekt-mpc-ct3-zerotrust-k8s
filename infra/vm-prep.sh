@@ -10,7 +10,7 @@ log() { printf '\033[1m==> %s\033[0m\n' "$*"; }
 
 prep() {
   local vm=$1
-  # unattended-upgrades installed a new kernel on one node only (23.10)
+  # unattended-upgrades once installed a new kernel on one node only
   limactl shell --workdir / "$vm" sudo systemctl disable --now -q \
     unattended-upgrades.service apt-daily.timer apt-daily-upgrade.timer
   limactl shell --workdir / "$vm" sudo systemctl mask -q \

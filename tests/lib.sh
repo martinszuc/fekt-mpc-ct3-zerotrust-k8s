@@ -22,7 +22,7 @@ if [[ -z ${GIT_SHA:-} ]]; then
   else GIT_SHA=none; fi
 fi
 mkdir -p "$RESULTS"
-# rows before 29.10 have no run_id and git_sha (empty trailing fields)
+# older attacks.csv rows have empty run_id and git_sha
 [[ -f $CSV ]] || echo "time,scenario,threat,check,expected,observed,verdict,evidence,run_id,git_sha" > "$CSV"
 
 # run tests/probe.py inside a workload's pod: probe <deploy> <args...>

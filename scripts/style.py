@@ -1,7 +1,7 @@
 """Shared figure style (scripts/zt.mplstyle) and fixed label, color and marker per configuration.
 
 Figures use the descriptive configuration names, never the codes. Color follows the configuration,
-never its rank (validated categorical order, slots 1 to 6).
+never its rank.
 """
 import os
 

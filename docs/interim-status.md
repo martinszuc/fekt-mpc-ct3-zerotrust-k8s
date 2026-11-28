@@ -2,7 +2,7 @@
 
 > Historical: status shown at the 27.10 interim check. Current state: `README.md`.
 
-**Zero-trust access and access control in Kubernetes**, Martin Szuc (231284), MPC-CT3.
+**Zero-trust access and access control in Kubernetes**, Martin Szuc, MPC-CT3.
 Repository: https://github.com/martinszuc/fekt-mpc-ct3-zerotrust-k8s
 
 ## Approach
@@ -33,7 +33,7 @@ Controlled experiment: each configuration adds exactly one defense, every attack
 | ServiceAccount token abuse against the API | succeeds | blocked | blocked | blocked |
 
 All 48 checks match the expected outcome (`results/attacks.csv`).
-Key observations so far:
+Observations:
 
 - NetworkPolicy trusts labels, and WireGuard authenticates nodes, not workloads, so a rogue pod with a copied label still gets through with node encryption.
 - mTLS stops only the rogue pod outside the mesh. A rogue pod in the mesh is authenticated, so only L7 authorization can stop it. A rogue pod with the stolen ServiceAccount is not stopped by any configuration (needs admission control, documented as a limit).
@@ -65,7 +65,7 @@ Key observations so far:
 | 20.11 | Benchmarks for all configurations, graphs, results chapter |
 | 25.11 | Final text, bibliography (ČSN ISO 690), demo video |
 
-## Questions
+## Questions (answered 27.10)
 
 1. Does "isolated nodes" mean separate VMs/hosts, or are Kubernetes nodes on VMs sufficient?
 2. Is there an expected technology stack, or is the choice free?

@@ -19,7 +19,7 @@ COLUMNS = ["time", "run_id", "scenario", "suite", "path", "repeat", "qps_target"
            "payload_bytes", "connections", "component", "object", "metric", "value", "unit"]
 CTX = ["run_id", "scenario", "suite", "path", "repeat", "qps_target", "payload_bytes", "connections"]
 
-# containers outside these are ignored; kube-system only for the Cilium agent/operator/envoy
+# containers outside these namespaces are ignored (see keep())
 KEEP_NS = {"bookinfo", "istio-system"}
 BENCH_PREFIXES = ("bench-client-", "fortio-", "iperf3-", "link-")
 

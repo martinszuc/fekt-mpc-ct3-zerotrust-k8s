@@ -32,7 +32,7 @@ Mesh mTLS adds two things at once: sidecar proxies and mTLS. To split them, it i
 Paths (a) and (b) isolate per-hop network cost; (c) shows the effect on a real request.
 Path (d) runs without pods or CNI. socket_vmnet switches frames in userspace, so if pod throughput in the baseline already sits near (d), the link (not the control) is the bottleneck and throughput differences must be read as CPU cost instead.
 
-Derived metric: CPU cost per unit of work (node CPU millicores per 1000 requests for latency runs, per Gbit/s for iperf3 runs). On a laptop this is more robust than absolute latency or throughput.
+Derived metric: CPU cost per unit of work (node CPU millicores per 1000 requests for latency runs, per Gbit/s for iperf3 runs). On a laptop this is less sensitive to host noise than absolute latency or throughput.
 Benchmark pods are pinned with `nodeSelector` (client on zt-w1, server on zt-w1 or zt-w2), like the app.
 From segmentation on they get their own allow rules (`manifests/s1-segmentation/bench-allow.yaml`); with the mesh they get sidecars, so the client-side proxy is part of the cost; with L7 authorization they get their own `AuthorizationPolicy` (`bench/k8s-authz/`), so the echo servers are behind the same kind of rule as the app.
 

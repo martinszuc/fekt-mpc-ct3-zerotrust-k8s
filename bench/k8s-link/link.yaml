@@ -1,4 +1,4 @@
-# path (d): iperf3 node to node on the host network, no CNI, no policy, no mesh (ceiling of the VM link)
+# iperf3 node to node on the host network, no CNI, no policy, no mesh (ceiling of the VM link)
 apiVersion: apps/v1
 kind: Deployment
 metadata:
