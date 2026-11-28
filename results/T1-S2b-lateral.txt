@@ -2,23 +2,36 @@
 FAIL TimeoutError timed out
 command terminated with exit code 1
 
+## hubble: policy drops from bookinfo/productpage-v1-645d478cc7-xdbwf to port 27017 since 2026-11-28T18:31:45Z
+Nov 28 18:31:46.043: bookinfo/productpage-v1-645d478cc7-xdbwf:37234 (ID:29548) <> bookinfo/mongodb-v1-79f76844b7-6dmhj:27017 (ID:4750) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:31:47.060: bookinfo/productpage-v1-645d478cc7-xdbwf:37234 (ID:29548) <> bookinfo/mongodb-v1-79f76844b7-6dmhj:27017 (ID:4750) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:31:48.084: bookinfo/productpage-v1-645d478cc7-xdbwf:37234 (ID:29548) <> bookinfo/mongodb-v1-79f76844b7-6dmhj:27017 (ID:4750) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:31:49.108: bookinfo/productpage-v1-645d478cc7-xdbwf:37234 (ID:29548) <> bookinfo/mongodb-v1-79f76844b7-6dmhj:27017 (ID:4750) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:31:50.133: bookinfo/productpage-v1-645d478cc7-xdbwf:37234 (ID:29548) <> bookinfo/mongodb-v1-79f76844b7-6dmhj:27017 (ID:4750) Policy denied DROPPED (TCP Flags: SYN)
+
 ## frontend-to-ratings: productpage -> http http://ratings:9080/ratings/0
 FAIL TimeoutError timed out
 command terminated with exit code 1
 
+## hubble: policy drops from bookinfo/productpage-v1-645d478cc7-xdbwf to port 9080 since 2026-11-28T18:31:50Z
+Nov 28 18:31:50.500: bookinfo/productpage-v1-645d478cc7-xdbwf:43332 (ID:29548) <> bookinfo/ratings-v2-bbd7dc874-nfpp9:9080 (ID:692) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:31:51.539: bookinfo/productpage-v1-645d478cc7-xdbwf:43332 (ID:29548) <> bookinfo/ratings-v2-bbd7dc874-nfpp9:9080 (ID:692) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:31:52.563: bookinfo/productpage-v1-645d478cc7-xdbwf:43332 (ID:29548) <> bookinfo/ratings-v2-bbd7dc874-nfpp9:9080 (ID:692) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:31:53.588: bookinfo/productpage-v1-645d478cc7-xdbwf:43332 (ID:29548) <> bookinfo/ratings-v2-bbd7dc874-nfpp9:9080 (ID:692) Policy denied DROPPED (TCP Flags: SYN)
+
 ## frontend-to-details-allowed: productpage -> http http://details:9080/details/0
 OK HTTP 200 {"id":0,"author":"William Shakespeare","year":1595,"type":"paperback","pages":200,"publisher":"PublisherA","language":"English","ISBN-10":"1234567890","ISBN-13":"123-1234567890"}
 
-## hubble: dropped flows from productpage since 2026-11-28T03:09:03Z (agent on lima-zt-w1)
-Nov 28 03:09:03.867: bookinfo/productpage-v1-7697bc446b-qx4b7:58844 (ID:36973) <> bookinfo/mongodb-v1-9dd4b5fd4-nwcvl:27017 (ID:2627) Policy denied DROPPED (TCP Flags: SYN)
-Nov 28 03:09:04.878: bookinfo/productpage-v1-7697bc446b-qx4b7:58844 (ID:36973) <> bookinfo/mongodb-v1-9dd4b5fd4-nwcvl:27017 (ID:2627) Policy denied DROPPED (TCP Flags: SYN)
-Nov 28 03:09:05.902: bookinfo/productpage-v1-7697bc446b-qx4b7:58844 (ID:36973) <> bookinfo/mongodb-v1-9dd4b5fd4-nwcvl:27017 (ID:2627) Policy denied DROPPED (TCP Flags: SYN)
-Nov 28 03:09:06.926: bookinfo/productpage-v1-7697bc446b-qx4b7:58844 (ID:36973) <> bookinfo/mongodb-v1-9dd4b5fd4-nwcvl:27017 (ID:2627) Policy denied DROPPED (TCP Flags: SYN)
-Nov 28 03:09:07.950: bookinfo/productpage-v1-7697bc446b-qx4b7:58844 (ID:36973) <> bookinfo/mongodb-v1-9dd4b5fd4-nwcvl:27017 (ID:2627) Policy denied DROPPED (TCP Flags: SYN)
-Nov 28 03:09:08.385: bookinfo/productpage-v1-7697bc446b-qx4b7:39874 (ID:36973) <> bookinfo/ratings-v2-765bbbc477-nnsj2:9080 (ID:35474) Policy denied DROPPED (TCP Flags: SYN)
-Nov 28 03:09:08.974: bookinfo/productpage-v1-7697bc446b-qx4b7:58844 (ID:36973) <> bookinfo/mongodb-v1-9dd4b5fd4-nwcvl:27017 (ID:2627) Policy denied DROPPED (TCP Flags: SYN)
-Nov 28 03:09:09.422: bookinfo/productpage-v1-7697bc446b-qx4b7:39874 (ID:36973) <> bookinfo/ratings-v2-765bbbc477-nnsj2:9080 (ID:35474) Policy denied DROPPED (TCP Flags: SYN)
-Nov 28 03:09:10.446: bookinfo/productpage-v1-7697bc446b-qx4b7:39874 (ID:36973) <> bookinfo/ratings-v2-765bbbc477-nnsj2:9080 (ID:35474) Policy denied DROPPED (TCP Flags: SYN)
-Nov 28 03:09:11.023: bookinfo/productpage-v1-7697bc446b-qx4b7:58844 (ID:36973) <> bookinfo/mongodb-v1-9dd4b5fd4-nwcvl:27017 (ID:2627) Policy denied DROPPED (TCP Flags: SYN)
-Nov 28 03:09:11.470: bookinfo/productpage-v1-7697bc446b-qx4b7:39874 (ID:36973) <> bookinfo/ratings-v2-765bbbc477-nnsj2:9080 (ID:35474) Policy denied DROPPED (TCP Flags: SYN)
-Nov 28 03:09:12.494: bookinfo/productpage-v1-7697bc446b-qx4b7:39874 (ID:36973) <> bookinfo/ratings-v2-765bbbc477-nnsj2:9080 (ID:35474) Policy denied DROPPED (TCP Flags: SYN)
+## hubble: dropped flows from productpage since 2026-11-28T18:31:45Z (agent on lima-zt-w1)
+Nov 28 18:31:46.043: bookinfo/productpage-v1-645d478cc7-xdbwf:37234 (ID:29548) <> bookinfo/mongodb-v1-79f76844b7-6dmhj:27017 (ID:4750) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:31:47.060: bookinfo/productpage-v1-645d478cc7-xdbwf:37234 (ID:29548) <> bookinfo/mongodb-v1-79f76844b7-6dmhj:27017 (ID:4750) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:31:48.084: bookinfo/productpage-v1-645d478cc7-xdbwf:37234 (ID:29548) <> bookinfo/mongodb-v1-79f76844b7-6dmhj:27017 (ID:4750) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:31:49.108: bookinfo/productpage-v1-645d478cc7-xdbwf:37234 (ID:29548) <> bookinfo/mongodb-v1-79f76844b7-6dmhj:27017 (ID:4750) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:31:50.133: bookinfo/productpage-v1-645d478cc7-xdbwf:37234 (ID:29548) <> bookinfo/mongodb-v1-79f76844b7-6dmhj:27017 (ID:4750) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:31:50.500: bookinfo/productpage-v1-645d478cc7-xdbwf:43332 (ID:29548) <> bookinfo/ratings-v2-bbd7dc874-nfpp9:9080 (ID:692) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:31:51.157: bookinfo/productpage-v1-645d478cc7-xdbwf:37234 (ID:29548) <> bookinfo/mongodb-v1-79f76844b7-6dmhj:27017 (ID:4750) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:31:51.539: bookinfo/productpage-v1-645d478cc7-xdbwf:43332 (ID:29548) <> bookinfo/ratings-v2-bbd7dc874-nfpp9:9080 (ID:692) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:31:52.563: bookinfo/productpage-v1-645d478cc7-xdbwf:43332 (ID:29548) <> bookinfo/ratings-v2-bbd7dc874-nfpp9:9080 (ID:692) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:31:53.204: bookinfo/productpage-v1-645d478cc7-xdbwf:37234 (ID:29548) <> bookinfo/mongodb-v1-79f76844b7-6dmhj:27017 (ID:4750) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:31:53.588: bookinfo/productpage-v1-645d478cc7-xdbwf:43332 (ID:29548) <> bookinfo/ratings-v2-bbd7dc874-nfpp9:9080 (ID:692) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:31:54.612: bookinfo/productpage-v1-645d478cc7-xdbwf:43332 (ID:29548) <> bookinfo/ratings-v2-bbd7dc874-nfpp9:9080 (ID:692) Policy denied DROPPED (TCP Flags: SYN)

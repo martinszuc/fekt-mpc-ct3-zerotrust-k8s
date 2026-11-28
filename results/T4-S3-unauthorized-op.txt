@@ -1,4 +1,4 @@
-## compromised reviews (reviews-v3-74ccc77659-9z5mm, ephemeral container attacker-1795835465-18953) -> POST ratings:9080/ratings/0
+## compromised reviews (reviews-v3-558c7b779d-wr9k7, ephemeral container attacker-1795890821-38004) -> POST ratings:9080/ratings/0
 OK HTTP 403 RBAC: access denied
 
 ## same container, allowed operation: GET ratings:9080/ratings/0
@@ -6,9 +6,9 @@ OK HTTP 200 {"id":0,"ratings":{"Reviewer1":5,"Reviewer2":4}}
 
 ## authorization policies in bookinfo
 NAME            ACTION   AGE
-allow-nothing            60s
-details         ALLOW    60s
-mongodb         ALLOW    60s
-productpage     ALLOW    60s
-ratings         ALLOW    60s
-reviews         ALLOW    60s
+allow-nothing            59s
+details         ALLOW    59s
+mongodb         ALLOW    59s
+productpage     ALLOW    59s
+ratings         ALLOW    59s
+reviews         ALLOW    59s

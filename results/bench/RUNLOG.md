@@ -114,3 +114,7 @@ Changed, **not yet rerun on the VMs; the committed evidence (runs `20261128T0303
 - Sweep figures draw a min-max band (2 repeats per step) instead of an IQR band.
 
 Expected on rerun: every verdict unchanged. Unverified: whether Hubble reports the API server drop with destination port 6443 (after service translation) or 443; with neither, `api-reachable` becomes `error` and fails, which is the safe direction.
+
+## 28.11.2026: `make reproduce` with the final tests
+
+Commit 34e983d, VMs deleted and rebuilt from the pinned Lima image, runs `20261128T182632Z-S0` to `20261128T183249Z-S3`: 70/70, every verdict unchanged. `api-reachable` confirmed by Hubble drops in segmentation and later. Evidence replaced; the previous section's "not yet rerun" no longer applies. Capture filter `not tcp port 22`, so frame totals now include host traffic (kubelet to API server on 6443, TLS). Pod headers readable (`vxlan && tcp`): baseline 239, segmentation 243, mTLS 238 of which app-port TLS 104, L7 authorization 277 of which 114; node encryption 0 VXLAN, 307 WireGuard frames, 0 pod-address frames outside WireGuard; 60 DNS frames in every capture except node encryption. mTLS capture: 5 new connections and 5 resumed TLS 1.3 handshakes to 27017, 2 to 9080; TCP handshake to first MongoDB data 0.74 to 0.84 ms (same method as above). Report and slides updated.

@@ -6,6 +6,12 @@ command terminated with exit code 1
 FAIL URLError <urlopen error _ssl.c:1011: The handshake operation timed out>
 command terminated with exit code 1
 
+## hubble: policy drops from bookinfo/productpage-v1-645d478cc7-xdbwf to port 443|6443 since 2026-11-28T18:33:42Z
+Nov 28 18:33:42.883: bookinfo/productpage-v1-645d478cc7-xdbwf:43906 (ID:29548) <> 192.168.105.2:6443 (kube-apiserver) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:33:43.924: bookinfo/productpage-v1-645d478cc7-xdbwf:43906 (ID:29548) <> 192.168.105.2:6443 (kube-apiserver) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:33:44.948: bookinfo/productpage-v1-645d478cc7-xdbwf:43906 (ID:29548) <> 192.168.105.2:6443 (kube-apiserver) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:33:45.972: bookinfo/productpage-v1-645d478cc7-xdbwf:43906 (ID:29548) <> 192.168.105.2:6443 (kube-apiserver) Policy denied DROPPED (TCP Flags: SYN)
+
 ## api-authenticated: productpage api-whoami
 FAIL FileNotFoundError [Errno 2] No such file or directory: '/var/run/secrets/kubernetes.io/serviceaccount/token'
 command terminated with exit code 1
@@ -26,8 +32,6 @@ none
 
 ## automountServiceAccountToken per SA
 SA                     AUTOMOUNT
-bench-client           false
-bench-server           false
 bookinfo-details       false
 bookinfo-mongodb       false
 bookinfo-productpage   false

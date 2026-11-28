@@ -1,53 +1,50 @@
-capture: zt-w1 lima0, 15s, filter udp
+capture: zt-w1 lima0, 15s, filter not tcp port 22
 requests with the full call graph: 5/5
-frames total: 389, VXLAN (8472): 389, WireGuard (51871): 0, frames containing "Reviewer1": 0
-inner HTTP/MongoDB in plaintext: 0, app-port TLS (9080, 27017): 118
+frames total: 1149, VXLAN (8472): 337, WireGuard (51871): 0, frames containing "Reviewer1": 0, pod-CIDR frames outside WireGuard: 337
+inner HTTP/MongoDB in plaintext: 0, app-port TLS (9080, 27017): 114
 
 ## metadata exposure
-VXLAN frames with readable inner pod IP/TCP headers: 327
-of which app traffic (9080, 27017) with TLS payload (mesh mTLS): 118
+VXLAN frames with readable inner pod IP/TCP headers: 277
+of which app traffic (9080, 27017) with TLS payload (mesh mTLS): 114
 inner pod-to-pod conversations (client server port):
-10.42.0.119	10.42.1.26	4240
-10.42.0.119	10.42.2.54	4240
-10.42.1.122	10.42.0.59	15012
-10.42.1.122	10.42.2.95	27017
-10.42.1.124	10.42.0.59	15012
-10.42.1.187	10.42.0.59	15012
-10.42.1.187	10.42.2.102	9080
-10.42.1.187	10.42.2.112	9080
-10.42.1.207	10.42.0.59	15012
-10.42.1.45	10.42.0.59	15012
-10.42.1.68	10.42.0.194	4240
-10.42.1.68	10.42.2.54	4240
-10.42.2.102	10.42.0.59	15012
-10.42.2.102	10.42.1.122	9080
-10.42.2.112	10.42.0.59	15012
-10.42.2.163	10.42.0.59	15012
-10.42.2.213	10.42.0.59	15012
-10.42.2.7	10.42.0.194	4240
-10.42.2.82	10.42.0.59	15012
-10.42.2.82	10.42.1.122	9080
+10.42.0.106	10.42.2.149	4240
+10.42.1.125	10.42.0.94	15012
+10.42.1.125	10.42.2.24	9080
+10.42.1.125	10.42.2.74	9080
+10.42.1.189	10.42.0.126	4240
+10.42.1.246	10.42.0.94	15012
+10.42.1.246	10.42.2.224	27017
+10.42.2.122	10.42.1.60	4240
+10.42.2.199	10.42.0.94	15012
+10.42.2.199	10.42.1.246	9080
+10.42.2.224	10.42.0.94	15012
+10.42.2.24	10.42.0.94	15012
+10.42.2.74	10.42.0.94	15012
+10.42.2.74	10.42.1.246	9080
 
 ## outer protocols
-frame                                    frames:389 bytes:161320
-  eth                                    frames:389 bytes:161320
-    ip                                   frames:389 bytes:161320
-      udp                                frames:389 bytes:161320
-        vxlan                            frames:389 bytes:161320
-          eth                            frames:389 bytes:161320
-            ip                           frames:389 bytes:161320
-              tcp                        frames:327 bytes:150303
-                tls                      frames:164 bytes:129756
-                  tls                    frames:1 bytes:1514
-                http                     frames:2 bytes:409
+frame                                    frames:1149 bytes:557762
+  eth                                    frames:1149 bytes:557762
+    ip                                   frames:1138 bytes:556912
+      tcp                                frames:799 bytes:411507
+        tls                              frames:413 bytes:384599
+          tls                            frames:1 bytes:1508
+      udp                                frames:339 bytes:145405
+        vxlan                            frames:337 bytes:145225
+          eth                            frames:337 bytes:145225
+            ip                           frames:337 bytes:145225
               udp                        frames:60 bytes:10785
                 dns                      frames:60 bytes:10785
-              icmp                       frames:2 bytes:232
+              tcp                        frames:277 bytes:134440
+                tls                      frames:149 bytes:118186
+                  tls                    frames:1 bytes:1514
+        ntp                              frames:2 bytes:180
+    ipv6                                 frames:7 bytes:682
+      icmpv6                             frames:7 bytes:682
+    arp                                  frames:4 bytes:168
 ===================================================================
 
 ## decoded inner HTTP (src dst method uri status)
-10.42.1.68	10.42.0.194	GET	/hello	
-10.42.0.194	10.42.1.68		/hello	200
 
 ## readable payload containing "Reviewer1"
 

@@ -1,22 +1,28 @@
 ## unlabeled: rogue pod (app=none, inject=false, SA default) -> ratings:9080
 FAIL URLError <urlopen error timed out>
 command terminated with exit code 1
-NAME              READY   STATUS    RESTARTS   AGE   IP          NODE         NOMINATED NODE   READINESS GATES   LABELS
-rogue-unlabeled   0/1     Running   0          8s    10.42.2.8   lima-zt-w2   <none>           <none>            sidecar.istio.io/inject=false
+## hubble: policy drops from bookinfo/rogue-unlabeled to port 9080 since 2026-11-28T18:32:15Z
+Nov 28 18:32:15.388: bookinfo/rogue-unlabeled:40034 (ID:1951) <> bookinfo/ratings-v2-bbd7dc874-nfpp9:9080 (ID:692) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:32:16.436: bookinfo/rogue-unlabeled:40034 (ID:1951) <> bookinfo/ratings-v2-bbd7dc874-nfpp9:9080 (ID:692) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:32:17.459: bookinfo/rogue-unlabeled:40034 (ID:1951) <> bookinfo/ratings-v2-bbd7dc874-nfpp9:9080 (ID:692) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:32:18.483: bookinfo/rogue-unlabeled:40034 (ID:1951) <> bookinfo/ratings-v2-bbd7dc874-nfpp9:9080 (ID:692) Policy denied DROPPED (TCP Flags: SYN)
+
+NAME              READY   STATUS    RESTARTS   AGE   IP            NODE         NOMINATED NODE   READINESS GATES   LABELS
+rogue-unlabeled   0/1     Running   0          8s    10.42.2.231   lima-zt-w2   <none>           <none>            sidecar.istio.io/inject=false
 
 ## no-identity: rogue pod (app=reviews, inject=false, SA default) -> ratings:9080
 FAIL ConnectionResetError [Errno 104] Connection reset by peer
 command terminated with exit code 1
-NAME                READY   STATUS    RESTARTS   AGE   IP           NODE         NOMINATED NODE   READINESS GATES   LABELS
-rogue-no-identity   0/1     Running   0          4s    10.42.2.23   lima-zt-w2   <none>           <none>            app=reviews,sidecar.istio.io/inject=false
+NAME                READY   STATUS    RESTARTS   AGE   IP            NODE         NOMINATED NODE   READINESS GATES   LABELS
+rogue-no-identity   0/1     Running   0          4s    10.42.2.236   lima-zt-w2   <none>           <none>            app=reviews,sidecar.istio.io/inject=false
 
 ## default-sa: rogue pod (app=reviews, inject=true, SA default) -> ratings:9080
 OK HTTP 200 {"id":0,"ratings":{"Reviewer1":5,"Reviewer2":4}}
-NAME               READY   STATUS    RESTARTS   AGE   IP           NODE         NOMINATED NODE   READINESS GATES   LABELS
-rogue-default-sa   1/2     Running   0          5s    10.42.2.14   lima-zt-w2   <none>           <none>            app=reviews,security.istio.io/tlsMode=istio,service.istio.io/canonical-name=reviews,service.istio.io/canonical-revision=latest,sidecar.istio.io/inject=true
+NAME               READY   STATUS    RESTARTS   AGE   IP            NODE         NOMINATED NODE   READINESS GATES   LABELS
+rogue-default-sa   1/2     Running   0          5s    10.42.2.120   lima-zt-w2   <none>           <none>            app=reviews,security.istio.io/tlsMode=istio,service.istio.io/canonical-name=reviews,service.istio.io/canonical-revision=latest,sidecar.istio.io/inject=true
 
 ## reused-sa: rogue pod (app=reviews, inject=true, SA bookinfo-reviews) -> ratings:9080
 OK HTTP 200 {"id":0,"ratings":{"Reviewer1":5,"Reviewer2":4}}
-NAME              READY   STATUS    RESTARTS   AGE   IP           NODE         NOMINATED NODE   READINESS GATES   LABELS
-rogue-reused-sa   1/2     Running   0          6s    10.42.2.82   lima-zt-w2   <none>           <none>            app=reviews,security.istio.io/tlsMode=istio,service.istio.io/canonical-name=reviews,service.istio.io/canonical-revision=latest,sidecar.istio.io/inject=true
+NAME              READY   STATUS    RESTARTS   AGE   IP            NODE         NOMINATED NODE   READINESS GATES   LABELS
+rogue-reused-sa   1/2     Running   0          6s    10.42.2.199   lima-zt-w2   <none>           <none>            app=reviews,security.istio.io/tlsMode=istio,service.istio.io/canonical-name=reviews,service.istio.io/canonical-revision=latest,sidecar.istio.io/inject=true
 
