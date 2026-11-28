@@ -1,4 +1,4 @@
-scenario S0, run_id 20261128T030358Z-S0, git a196c1a, 2026-11-28T03:03:59Z
+scenario S0, run_id 20261128T182632Z-S0, git 34e983d, 2026-11-28T18:26:32Z
 
 ## host
 macOS 26.7.4 (25G422), arm64
@@ -10,15 +10,15 @@ TShark (Wireshark) 4.6.10 (Git commit eac916f07299).
 
 ## VMs
 NAME     STATUS     SSH                VMTYPE    ARCH       CPUS    MEMORY    DISK     DIR
-zt-cp    Running    127.0.0.1:64246    vz        aarch64    4       8GiB      30GiB    ~/.lima/zt-cp
-zt-w1    Running    127.0.0.1:64262    vz        aarch64    4       8GiB      30GiB    ~/.lima/zt-w1
-zt-w2    Running    127.0.0.1:64267    vz        aarch64    4       8GiB      30GiB    ~/.lima/zt-w2
+zt-cp    Running    127.0.0.1:53462    vz        aarch64    4       8GiB      30GiB    ~/.lima/zt-cp
+zt-w1    Running    127.0.0.1:53483    vz        aarch64    4       8GiB      30GiB    ~/.lima/zt-w1
+zt-w2    Running    127.0.0.1:53528    vz        aarch64    4       8GiB      30GiB    ~/.lima/zt-w2
 
 ## nodes
-NAME         STATUS   ROLES           AGE   VERSION        INTERNAL-IP     EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION              CONTAINER-RUNTIME
-lima-zt-cp   Ready    control-plane   11d   v1.36.5+k3s1   192.168.105.2   <none>        Ubuntu 24.04.5 LTS   6.8.0-147-generic (arm64)   containerd://2.3.4-k3s1.36
-lima-zt-w1   Ready    <none>          11d   v1.36.5+k3s1   192.168.105.3   <none>        Ubuntu 24.04.5 LTS   6.8.0-147-generic (arm64)   containerd://2.3.4-k3s1.36
-lima-zt-w2   Ready    <none>          11d   v1.36.5+k3s1   192.168.105.4   <none>        Ubuntu 24.04.5 LTS   6.8.0-147-generic (arm64)   containerd://2.3.4-k3s1.36
+NAME         STATUS   ROLES           AGE    VERSION        INTERNAL-IP     EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION              CONTAINER-RUNTIME
+lima-zt-cp   Ready    control-plane   108s   v1.36.5+k3s1   192.168.105.2   <none>        Ubuntu 24.04.5 LTS   6.8.0-147-generic (arm64)   containerd://2.3.4-k3s1.36
+lima-zt-w1   Ready    <none>          102s   v1.36.5+k3s1   192.168.105.3   <none>        Ubuntu 24.04.5 LTS   6.8.0-147-generic (arm64)   containerd://2.3.4-k3s1.36
+lima-zt-w2   Ready    <none>          96s    v1.36.5+k3s1   192.168.105.4   <none>        Ubuntu 24.04.5 LTS   6.8.0-147-generic (arm64)   containerd://2.3.4-k3s1.36
 
 ## node zt-cp
 Linux lima-zt-cp 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:39:52 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
@@ -56,33 +56,21 @@ tunnel-protocol=vxlan
 tunnel-source-port-range=0-0
 
 ## istio
-NAME      	NAMESPACE   	REVISION	UPDATED                             	STATUS  	CHART      	APP VERSION
-istio-base	istio-system	35      	2026-11-28 01:02:33.458003 +0100 CET	deployed	base-1.30.7	1.30.7     
+NAME	NAMESPACE	REVISION	UPDATED	STATUS	CHART	APP VERSION
 
 ## policies in bookinfo
 No resources found in bookinfo namespace.
-No resources found in bookinfo namespace.
+error: the server doesn't have a resource type "peerauthentications" in group "security.istio.io"
 namespace labels: {"kubernetes.io/metadata.name":"bookinfo"}
 
 ## workloads in bookinfo
-bench-client-75f855bd54-sl87x node=lima-zt-w1 sa=bench-client
-  fortio docker.io/fortio/fortio@sha256:3dd31ddeb4f962a1dae8cc2a0bce62c408ac830c8435bbea51b1e0fd4c8f7181
-  iperf3 docker.io/nicolaka/netshoot@sha256:7f08c4aff13ff61a35d30e30c5c1ea8396eac6ab4ce19fd02d5a4b3b5d0d09a2
-details-v1-5c7f4db57b-5p5rb node=lima-zt-w2 sa=bookinfo-details
+details-v1-6fc7ff7cb6-rjj6x node=lima-zt-w2 sa=bookinfo-details
   details registry.istio.io/release/examples-bookinfo-details-v1@sha256:a49731e1fc05d7c24a4103709f41d64180bed989b251625f4c31ba63022e303b
-fortio-cross-58767cb778-4zshc node=lima-zt-w2 sa=bench-server
-  fortio docker.io/fortio/fortio@sha256:3dd31ddeb4f962a1dae8cc2a0bce62c408ac830c8435bbea51b1e0fd4c8f7181
-fortio-same-66b488c7dc-7kkfv node=lima-zt-w1 sa=bench-server
-  fortio docker.io/fortio/fortio@sha256:3dd31ddeb4f962a1dae8cc2a0bce62c408ac830c8435bbea51b1e0fd4c8f7181
-iperf3-cross-7f88c8d5f6-b7474 node=lima-zt-w2 sa=bench-server
-  iperf3 docker.io/nicolaka/netshoot@sha256:7f08c4aff13ff61a35d30e30c5c1ea8396eac6ab4ce19fd02d5a4b3b5d0d09a2
-iperf3-same-6859b5d45c-bbzzx node=lima-zt-w1 sa=bench-server
-  iperf3 docker.io/nicolaka/netshoot@sha256:7f08c4aff13ff61a35d30e30c5c1ea8396eac6ab4ce19fd02d5a4b3b5d0d09a2
-mongodb-v1-689c958c79-px266 node=lima-zt-w2 sa=bookinfo-mongodb
+mongodb-v1-58cdcbc585-d58ts node=lima-zt-w2 sa=bookinfo-mongodb
   mongodb registry.istio.io/release/examples-bookinfo-mongodb@sha256:7f5ef5a825048f5f777da521c9756c8d0f007c58358c87b8629456832bbf73ad
-productpage-v1-58b855b65c-dkghj node=lima-zt-w1 sa=bookinfo-productpage
+productpage-v1-55578dc984-d978g node=lima-zt-w1 sa=bookinfo-productpage
   productpage registry.istio.io/release/examples-bookinfo-productpage-v1@sha256:1e339866b782d22b063539d19c87b4682291c889e67c3d4abdea947bef917958
-ratings-v2-85d4cc94cd-ff7mc node=lima-zt-w1 sa=bookinfo-ratings-v2
+ratings-v2-684564c65d-kj8ml node=lima-zt-w1 sa=bookinfo-ratings-v2
   ratings registry.istio.io/release/examples-bookinfo-ratings-v2@sha256:cb361115b5ea27a765a5bdc7623e235cc37839289f477e1c0aefa4425b0749ff
-reviews-v3-d8cbc5bc8-qftqn node=lima-zt-w2 sa=bookinfo-reviews
+reviews-v3-7c4577755d-lxn58 node=lima-zt-w2 sa=bookinfo-reviews
   reviews registry.istio.io/release/examples-bookinfo-reviews-v3@sha256:3b3415c5e7cc7cef3ad1741fa595f2f26627bddf2117dcee1429fa2a422df1b7

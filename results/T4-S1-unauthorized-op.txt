@@ -1,8 +1,9 @@
-## compromised reviews (reviews-v3-98c9d68d4-jnhc7, ephemeral container attacker-1795835166-17583) -> POST ratings:9080/ratings/0
+## compromised reviews (reviews-v3-74fbcc7478-9cg7b, ephemeral container attacker-1795890525-35453) -> POST ratings:9080/ratings/0
 OK HTTP 501 {"error":"Post not implemented for database backed ratings"}
 
 ## same container, allowed operation: GET ratings:9080/ratings/0
 OK HTTP 200 {"id":0,"ratings":{"Reviewer1":5,"Reviewer2":4}}
 
 ## authorization policies in bookinfo
-No resources found in bookinfo namespace.
+error: the server doesn't have a resource type "authorizationpolicies" in group "security.istio.io"
+(Istio not installed)

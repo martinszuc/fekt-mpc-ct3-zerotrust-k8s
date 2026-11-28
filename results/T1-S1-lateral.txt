@@ -2,19 +2,31 @@
 FAIL TimeoutError timed out
 command terminated with exit code 1
 
+## hubble: policy drops from bookinfo/productpage-v1-5cb8d85965-mzpn7 to port 27017 since 2026-11-28T18:28:00Z
+Nov 28 18:28:00.572: bookinfo/productpage-v1-5cb8d85965-mzpn7:56658 (ID:26289) <> bookinfo/mongodb-v1-d69fb786c-jzfdg:27017 (ID:14138) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:28:01.588: bookinfo/productpage-v1-5cb8d85965-mzpn7:56658 (ID:26289) <> bookinfo/mongodb-v1-d69fb786c-jzfdg:27017 (ID:14138) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:28:02.611: bookinfo/productpage-v1-5cb8d85965-mzpn7:56658 (ID:26289) <> bookinfo/mongodb-v1-d69fb786c-jzfdg:27017 (ID:14138) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:28:03.635: bookinfo/productpage-v1-5cb8d85965-mzpn7:56658 (ID:26289) <> bookinfo/mongodb-v1-d69fb786c-jzfdg:27017 (ID:14138) Policy denied DROPPED (TCP Flags: SYN)
+
 ## frontend-to-ratings: productpage -> http http://ratings:9080/ratings/0
 FAIL URLError <urlopen error timed out>
 command terminated with exit code 1
 
+## hubble: policy drops from bookinfo/productpage-v1-5cb8d85965-mzpn7 to port 9080 since 2026-11-28T18:28:04Z
+Nov 28 18:28:04.964: bookinfo/productpage-v1-5cb8d85965-mzpn7:60042 (ID:26289) <> bookinfo/ratings-v2-597d699c58-s5w5j:9080 (ID:8888) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:28:06.003: bookinfo/productpage-v1-5cb8d85965-mzpn7:60042 (ID:26289) <> bookinfo/ratings-v2-597d699c58-s5w5j:9080 (ID:8888) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:28:07.027: bookinfo/productpage-v1-5cb8d85965-mzpn7:60042 (ID:26289) <> bookinfo/ratings-v2-597d699c58-s5w5j:9080 (ID:8888) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:28:08.052: bookinfo/productpage-v1-5cb8d85965-mzpn7:60042 (ID:26289) <> bookinfo/ratings-v2-597d699c58-s5w5j:9080 (ID:8888) Policy denied DROPPED (TCP Flags: SYN)
+
 ## frontend-to-details-allowed: productpage -> http http://details:9080/details/0
 OK HTTP 200 {"id":0,"author":"William Shakespeare","year":1595,"type":"paperback","pages":200,"publisher":"PublisherA","language":"English","ISBN-10":"1234567890","ISBN-13":"123-1234567890"}
 
-## hubble: dropped flows from productpage since 2026-11-28T03:05:20Z (agent on lima-zt-w1)
-Nov 28 03:05:20.569: bookinfo/productpage-v1-79d86cc65f-d5rqj:37194 (ID:55931) <> bookinfo/mongodb-v1-5c5f9ccf49-l6g8b:27017 (ID:43334) Policy denied DROPPED (TCP Flags: SYN)
-Nov 28 03:05:21.582: bookinfo/productpage-v1-79d86cc65f-d5rqj:37194 (ID:55931) <> bookinfo/mongodb-v1-5c5f9ccf49-l6g8b:27017 (ID:43334) Policy denied DROPPED (TCP Flags: SYN)
-Nov 28 03:05:22.606: bookinfo/productpage-v1-79d86cc65f-d5rqj:37194 (ID:55931) <> bookinfo/mongodb-v1-5c5f9ccf49-l6g8b:27017 (ID:43334) Policy denied DROPPED (TCP Flags: SYN)
-Nov 28 03:05:23.632: bookinfo/productpage-v1-79d86cc65f-d5rqj:37194 (ID:55931) <> bookinfo/mongodb-v1-5c5f9ccf49-l6g8b:27017 (ID:43334) Policy denied DROPPED (TCP Flags: SYN)
-Nov 28 03:05:25.097: bookinfo/productpage-v1-79d86cc65f-d5rqj:51158 (ID:55931) <> bookinfo/ratings-v2-848c885768-qbdgv:9080 (ID:29670) Policy denied DROPPED (TCP Flags: SYN)
-Nov 28 03:05:26.130: bookinfo/productpage-v1-79d86cc65f-d5rqj:51158 (ID:55931) <> bookinfo/ratings-v2-848c885768-qbdgv:9080 (ID:29670) Policy denied DROPPED (TCP Flags: SYN)
-Nov 28 03:05:27.150: bookinfo/productpage-v1-79d86cc65f-d5rqj:51158 (ID:55931) <> bookinfo/ratings-v2-848c885768-qbdgv:9080 (ID:29670) Policy denied DROPPED (TCP Flags: SYN)
-Nov 28 03:05:28.175: bookinfo/productpage-v1-79d86cc65f-d5rqj:51158 (ID:55931) <> bookinfo/ratings-v2-848c885768-qbdgv:9080 (ID:29670) Policy denied DROPPED (TCP Flags: SYN)
+## hubble: dropped flows from productpage since 2026-11-28T18:28:00Z (agent on lima-zt-w1)
+Nov 28 18:28:00.572: bookinfo/productpage-v1-5cb8d85965-mzpn7:56658 (ID:26289) <> bookinfo/mongodb-v1-d69fb786c-jzfdg:27017 (ID:14138) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:28:01.588: bookinfo/productpage-v1-5cb8d85965-mzpn7:56658 (ID:26289) <> bookinfo/mongodb-v1-d69fb786c-jzfdg:27017 (ID:14138) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:28:02.611: bookinfo/productpage-v1-5cb8d85965-mzpn7:56658 (ID:26289) <> bookinfo/mongodb-v1-d69fb786c-jzfdg:27017 (ID:14138) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:28:03.635: bookinfo/productpage-v1-5cb8d85965-mzpn7:56658 (ID:26289) <> bookinfo/mongodb-v1-d69fb786c-jzfdg:27017 (ID:14138) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:28:04.964: bookinfo/productpage-v1-5cb8d85965-mzpn7:60042 (ID:26289) <> bookinfo/ratings-v2-597d699c58-s5w5j:9080 (ID:8888) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:28:06.003: bookinfo/productpage-v1-5cb8d85965-mzpn7:60042 (ID:26289) <> bookinfo/ratings-v2-597d699c58-s5w5j:9080 (ID:8888) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:28:07.027: bookinfo/productpage-v1-5cb8d85965-mzpn7:60042 (ID:26289) <> bookinfo/ratings-v2-597d699c58-s5w5j:9080 (ID:8888) Policy denied DROPPED (TCP Flags: SYN)
+Nov 28 18:28:08.052: bookinfo/productpage-v1-5cb8d85965-mzpn7:60042 (ID:26289) <> bookinfo/ratings-v2-597d699c58-s5w5j:9080 (ID:8888) Policy denied DROPPED (TCP Flags: SYN)

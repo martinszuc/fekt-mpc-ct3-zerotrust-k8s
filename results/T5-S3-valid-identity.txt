@@ -1,5 +1,5 @@
-## compromised reviews (reviews-v3-74ccc77659-9z5mm, ephemeral container attacker-1795835465-18974) -> ratings:9080
+## compromised reviews (reviews-v3-558c7b779d-wr9k7, ephemeral container attacker-1795890822-38025) -> ratings:9080
 OK HTTP 200 {"id":0,"ratings":{"Reviewer1":5,"Reviewer2":4}}
 
 ## pod identity
-SA bookinfo-reviews, labels {"app":"reviews","pod-template-hash":"74ccc77659","security.istio.io/tlsMode":"istio","service.istio.io/canonical-name":"reviews","service.istio.io/canonical-revision":"v3","version":"v3"}
+SA bookinfo-reviews, labels {"app":"reviews","pod-template-hash":"558c7b779d","security.istio.io/tlsMode":"istio","service.istio.io/canonical-name":"reviews","service.istio.io/canonical-revision":"v3","version":"v3"}
