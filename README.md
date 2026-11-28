@@ -103,4 +103,4 @@ Deletes any existing VMs, rebuilds the cluster, deploys the app and runs the att
 
 - [Attack tests and benchmarks in detail](docs/tests-and-benchmarks.md)
 - [Linux, Windows, kind and own clusters](docs/other-platforms.md)
-- [Threat model](docs/threat-model.md) · [Measurement plan](docs/measurement-plan.md) · [Versions](docs/versions.md)
+- [Threat model](docs/threat-model.md) · [Versions](docs/versions.md)
