@@ -1,6 +1,6 @@
 SHELL := /usr/bin/env bash
 export KUBECONFIG := $(CURDIR)/.kube/config
-.PHONY: up down reproduce vm-prep status app s0 s1 s2a s2b s2b-plain s3 test demo bench bench-link plot deltas
+.PHONY: up down reproduce vm-prep status app s0 s1 s2a s2b s2b-plain s3 test demo bench bench-link plot plot-slides deltas
 
 up:
 	infra/up.sh
@@ -82,6 +82,10 @@ DROP ?= $(if $(filter results/bench,$(BENCH_DIR)),$(REPORT_DROP))
 plot: $(VENV)/.ok
 	$(VENV)/bin/python scripts/aggregate.py --in $(BENCH_DIR) $(if $(RUN_ID),--run-id $(RUN_ID)) $(if $(DROP),--drop $(DROP))
 	$(VENV)/bin/python scripts/plot.py --in $(BENCH_DIR) --out $(PLOT_OUT) $(if $(RUN_ID),--run-id $(RUN_ID)) $(if $(DROP),--drop $(DROP))
+
+# result charts for the defense slides (same runs as the report figures), into the tex repo
+plot-slides: $(VENV)/.ok
+	$(VENV)/bin/python scripts/plot_slides.py --in results/bench --out $(TEX_DIR)/figures/slides --run-id $(REPORT_RUN_ID) --drop $(REPORT_DROP)
 
 # per-round differences for the overhead table, from the run that holds the latency suite
 LATENCY_RUN ?= 20261111T015852Z
