@@ -7,8 +7,10 @@ from collections import defaultdict
 import matplotlib.pyplot as plt
 
 from aggregate import cost, drop_arg, load, run_ids_arg
-from plot import PATH_LABEL, bar_legend, bars, present, values
-from style import save
+from matplotlib.patches import Patch
+
+from plot import PATH_LABEL, bars, present, values
+from style import HATCH, color, label, save
 
 # projector: about 1/20 of the slide height for the smallest text
 plt.rcParams.update({"font.size": 13, "axes.titlesize": 13, "axes.labelsize": 13, "legend.fontsize": 12,
@@ -16,6 +18,14 @@ plt.rcParams.update({"font.size": 13, "axes.titlesize": 13, "axes.labelsize": 13
                      "xtick.color": "2b2b2b", "ytick.color": "2b2b2b", "grid.color": "d0d0d0"})
 # shown about 14.5 cm wide, so the fonts print at roughly 9-10 pt on the slide
 SIZE = (8, 3.7)
+
+
+def bottom_legend(fig, axes, scenarios):
+    """one color legend under the panels instead of configuration names on the x axis"""
+    for ax in axes[0]:
+        ax.tick_params(axis="x", bottom=False, labelbottom=False)
+    fig.legend(handles=[Patch(facecolor=color(s), edgecolor="white", hatch=HATCH.get(s), label=label(s))
+                        for s in scenarios], loc="outside lower center", ncol=3)
 
 
 def latency(rows, outdir):
@@ -26,7 +36,7 @@ def latency(rows, outdir):
     for j, path in enumerate(paths):
         bars(axes[0][j], values(rows, path=path, metric="p50_ms"), scen, "ms" if j == 0 else "")
         axes[0][j].set_title(PATH_LABEL[path])
-    bar_legend(fig, axes, scen)
+    bottom_legend(fig, axes, scen)
     save(fig, outdir, "slide-latency")
 
 
@@ -46,7 +56,7 @@ def resources(throughput, costs, res, outdir):
     axes[0][1].set_title("CPU na Gbit/s, m")
     bars(axes[0][2], values(mem, ), present(mem), "")
     axes[0][2].set_title("pamäť sidecarov, MiB")
-    bar_legend(fig, axes, scen)
+    bottom_legend(fig, axes, scen)
     save(fig, outdir, "slide-resources")
 
 
